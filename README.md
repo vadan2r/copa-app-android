@@ -1,32 +1,85 @@
-# App Android Copa 2022
+# Copa App Android
 
-## API
+Aplicativo Android desenvolvido em Kotlin para acompanhar as partidas da Copa 2022.  
+O projeto utiliza **Clean Architecture**, **Jetpack Compose**, **ViewModel**, **WorkManager** e **Notificações locais**.
 
-Para facilitar a dinâmica de integração do nosso App, criamos uma Pseudo-API usando o GitHub Pages, a qual está disponível na seguinte URL: https://digitalinnovationone.github.io/copa-2022-android/api.json
+---
 
-## Desafio de Projeto (Lab) 😎
+## 📂 Estrutura do Projeto
 
-1. :white_check_mark: Explore o projeto base e entenda seus módulos e responsabilidades:
-    * **app**: Contém as classes de nível de aplicativo e scaffolding que vinculam o restante da base de código.O módulo "app" depende de todos os módulos de recursos e módulos principais necessários;
-    * **data**: abstração para o acesso à fontes de dados, organizada da seguinte forma:
-        * ***data***: Neste módulo são declarados os DataSources "remote" e "local", bem como a implementação dos repositórios de acordo com a lógica de negócio necessária;
-        * ***local***: Contém uma implementação do [Room](https://developer.android.com/training/data-storage/room) como fonte de dados local;
-        * ***remote***: Implementação de uma fonte de dados remota usando o [Retrofit](https://square.github.io/retrofit/) como client HTTP.
-    * **domain**: Neste módulo são declarados os casos de uso (funcionalidades) da aplicação;
-    * **notification-scheduler**: Módulo específico para a criação das Notificações via Work Manager.
-2. :white_large_square: Criar os casos de uso para as seguintes funcionalidades:
-    * Buscar Partidas: `GetMatchesUseCase.kt`;
-    * Habilitar Notificação: `EnableNotificationUseCase.kt`;
-    * Desabilitar Notificação: `DisableNotificationUseCase.kt`.
-3. :white_large_square: Criar o `MainViewModel.kt` para orquestrar as interações com a `MainActivity.kt`;
-4. :white_large_square: Criar a `MainScreen.kt` para criar a UI por meio do Jetpack Compose;
-5. :white_large_square: Integrar o ViewModel e Activity, através da observação de estados;
-6. :white_large_square: Por fim, criar o Work Manager para orquestrar as Notificações Push localmente.
+- **domain/**  
+  - Casos de uso (Use Cases)  
+    - `GetMatchesUseCase.kt`  
+    - `EnableNotificationUseCase.kt`  
+    - `DisableNotificationUseCase.kt`
 
-## Materia/Live de Apoio
+- **app/src/main/kotlin/me/dio/copa/catar/ui/**  
+  - `MainActivity.kt` → Activity principal  
+  - `MainViewModel.kt` → Orquestra lógica de negócios e estados da UI  
+  - `MainScreen.kt` → Tela construída com Jetpack Compose
 
-Todos esses TODOs foram realizados nesta live incrível, com a participação de [pedrox-hs](https://github.com/pedrox-hs), [EzequielMessore](https://github.com/EzequielMessore), [igorbag](https://github.com/igorbag) e [falvojr](https://github.com/falvojr). Segue a gente aqui no GitHub e no LinkedIn 😉 
+- **notification-scheduler/**  
+  - `MatchNotificationWorker.kt` → Worker responsável por disparar notificações locais
 
-**[Android Mobile Week #2: Aprenda a Criar um App com Listagem e Notificações dos Jogos do Brasil na Copa](https://youtu.be/30ZiJmCWliI)**
+---
 
-Bons estudos galera 😘
+## ✅ Funcionalidades Implementadas
+
+1. **Buscar Partidas**  
+   - Caso de uso `GetMatchesUseCase` que consulta o repositório de partidas.
+
+2. **Gerenciar Notificações**  
+   - `EnableNotificationUseCase` para habilitar notificações periódicas.  
+   - `DisableNotificationUseCase` para desabilitar notificações.
+
+3. **ViewModel Principal**  
+   - `MainViewModel` expõe estado da tela (`MainUiState`) e integra casos de uso.
+
+4. **Interface com Jetpack Compose**  
+   - `MainScreen` exibe lista de partidas e toggle para notificações.
+
+5. **Integração Activity ↔ ViewModel**  
+   - `MainActivity` observa estados do ViewModel e renderiza a UI.
+
+6. **WorkManager**  
+   - `MatchNotificationWorker` dispara notificações locais com ícone `ic_notification.xml`.
+
+---
+
+## 🚀 Como Executar
+
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/seuusuario/copa-app-android.git
+   cd copa-app-android
+
+
+2. Abra no Android Studio ou VS Code com extensões Kotlin/Gradle.
+
+3. Certifique-se de ter o Android SDK configurado.
+
+4. Execute o app em um emulador ou dispositivo físico:
+
+./gradlew installDebug
+
+
+### 🔔 Notificações
+
+- O app cria um canal de notificações (matches_channel).
+
+- Ícone usado: res/drawable/ic_notification.xml.
+
+- Permissão necessária em Android 13+:
+
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+
+### 📌 Próximos Passos
+
+- Implementar repositório real de partidas (API ou banco local).
+
+- Melhorar UI com Material Design 3.
+
+- Adicionar testes unitários para casos de uso e ViewModel.
+
+- Internacionalização (i18n) para múltiplos idiomas.
